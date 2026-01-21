@@ -4,7 +4,7 @@ import crypto from 'crypto';
 import chokidar from 'chokidar';
 
 export default defineNuxtConfig({
-  modules: ['@nuxthub/core', '@nuxt/ui-pro', '@nuxt/eslint', '@nuxt/content', '@nuxt/fonts', '@nuxt/image',
+  modules: ['@nuxthub/core', '@nuxt/ui', '@nuxt/eslint', '@nuxt/content', '@nuxt/fonts', '@nuxt/image',
     '@nuxt/icon', '@nuxt/scripts'],
 
   devtools: { enabled: true },
