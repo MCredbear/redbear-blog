@@ -5,13 +5,14 @@
         <UCard class="bg-(--ui-bg)/75 backdrop-blur">
           <!-- <UContentNavigation :navigation="sideNavigation" highlight highlight-color="primary" color="primary"
             variant="pill" /> -->
-          <UContentToc :title="markdown.title" :links="markdown.body.toc.links" class="bg-transparent backdrop-blur-none" />
+          <UContentToc :title="markdown.title" :links="markdown.body.toc.links"
+            class="bg-transparent backdrop-blur-none" />
         </UCard>
       </UPageAside>
     </template>
-    <UPageBody>
-      <UCard class="bg-(--ui-bg)/75 backdrop-blur mt-8 mx-8">
-        <ContentRenderer class="prose dark:prose-invert max-w-screen" :value="markdown" />
+    <UPageBody class="px-4">
+      <UCard class="bg-(--ui-bg)/75 backdrop-blur">
+        <ContentRenderer class="prose prose-zinc dark:prose-invert max-w-screen" :value="markdown" />
       </UCard>
     </UPageBody>
   </UPage>

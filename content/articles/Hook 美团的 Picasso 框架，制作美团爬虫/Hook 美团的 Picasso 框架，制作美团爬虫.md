@@ -36,17 +36,17 @@ _大众点评的页面会热更新，所以 Hook 代码也得跟着更新，但�
 
 我用 **创建快捷方式 (com.x7890.shortcutcreator)** _（用 Anywhere- (com.absinthe.anywhere\_)_ 也行） 看了一下它的 Activity 列表，里面有一个 **新工具面板 (com.dianping.debug.activity.NewDebugActivity)** ，打开之和能看到许多好玩的调试选项，但最重要的是侧边吸附的调试菜单里有一个 **Layout** 按钮，点一下之后会有一个 **选择 View** 按钮。
 
-![](./Screenshot_20250315-185801_大众点评.png)
-![](./Screenshot_20250315-190011_大众点评.png)
+![](./Screenshot_20250315-185801_大众点评.png){style="width:60%"}
+![](./Screenshot_20250315-190011_大众点评.png){style="width:60%"}
 
 这样，就可以在大众点评的页面里直接选中查看我们想要的组件：
 
-![](./Screenshot_20250315-190350_大众点评.png)
-![](./Screenshot_20250315-190403_大众点评.png)
+![](./Screenshot_20250315-190350_大众点评.png){style="width:60%"}
+![](./Screenshot_20250315-190403_大众点评.png){style="width:60%"}
 
 点击 **视图层级** 还能查看整个页面的组件树：
 
-![](./Screenshot_20250315-190423_大众点评.png)
+![](./Screenshot_20250315-190423_大众点评.png){style="width:60%"}
 
 相信你看到上图中的 `com.dianping.imagemanager.DPImageView` 和组件树中的类名已经知道该怎么做了。
 
@@ -314,7 +314,7 @@ public class TextModel extends PicassoModel implements PicassoSizeToFitInterface
 
 举个例子，假设我们要提取某个页面下的用户评论，而展示用户评论的组件的布局是这样的：
 
-```
+```sh
 GroupModel （横向）
 ├── ImageModel （用户头像）
 └── GroupModel （竖向）

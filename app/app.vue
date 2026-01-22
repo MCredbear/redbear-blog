@@ -1,6 +1,9 @@
 <template>
   <UApp>
-    <UHeader title="MCredbear 的神必地带">
+    <UHeader>
+      <template #title>
+        <span class="hidden sm:block">MCredbear 的神必地带</span>
+      </template>
       <UNavigationMenu :items="navigationMenu" />
       <template #body>
         <UNavigationMenu :items="navigationMenu" orientation="vertical" class="-mx-2.5" />
@@ -25,7 +28,7 @@
     <UMain>
       <NuxtLayout>
         <NuxtPage
-          style="background-image: url('/usagi.jpg'); background-attachment: fixed;  background-size: cover; background-position: center;   width: 100vw; " />
+          style="background-image: url('/usagi.jpg'); background-attachment: fixed;  background-size: cover; background-position: center;" />
       </NuxtLayout>
     </UMain>
     <UContentSearch v-model:search-term="searchTerm" :files="searchFiles" :navigation="searchNavigation"

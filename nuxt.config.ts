@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   hub: { database: true },
 
   css: ['./main.css'],
-
+  
   content: {
     build: {
       transformers: [

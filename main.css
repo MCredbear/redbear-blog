@@ -1,3 +1,30 @@
 @import "tailwindcss" theme(static);
 @plugin "@tailwindcss/typography";
 @import "@nuxt/ui";
+
+.prose pre {
+  overflow-x: auto;
+}
+
+.prose pre code,
+.prose pre code .line {
+  white-space: pre;
+}
+
+.prose :not(pre) > code {
+  white-space: normal;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.prose strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
