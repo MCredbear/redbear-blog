@@ -24,7 +24,7 @@ const slug = useRoute().params.slug
 
 // const sideNavigation = ref([]);
 
-const { data: markdown } = await useAsyncData(`article-${slug}`, async () => {
+const { data: markdown } = await useAsyncData(`article/${slug}:markdown`, async () => {
   const result = await queryCollection('article').path(`article/${slug}`).first();
 
   // function convertNode(node) {

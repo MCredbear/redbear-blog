@@ -27,7 +27,7 @@
 
 <script setup>
 
-const { data: tags } = await useAsyncData('tags', async () => {
+const { data: tags } = await useAsyncData('tags:tags', async () => {
   const articles = await queryCollection('article').select('meta').all()
 
   const counter = new Map()

@@ -24,7 +24,7 @@
 
 <script setup>
 
-const { data: archives } = await useAsyncData(`archives`, async () => {
+const { data: archives } = await useAsyncData(`archives:archives`, async () => {
   return queryCollection('article').select('date').all().then(articles => {
     const archivesCounts = articles.reduce((acc, article) => {
       const year = article.date.split('-')[0];

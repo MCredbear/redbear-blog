@@ -35,21 +35,21 @@
 <script setup>
 const slug = useRoute().params.slug
 
-const { data: categories } = await useAsyncData(`categories`, async () => {
+const { data: categories } = await useAsyncData(`archive/${slug}:categories`, async () => {
     return queryCollection('article').select('meta').all().then(articles => {
         const categories = articles.flatMap(article => article.meta.categories);
         return Array.from(new Set(categories));
     });
 })
 
-const { data: tags } = await useAsyncData(`tags`, async () => {
+const { data: tags } = await useAsyncData(`archive/${slug}:tags`, async () => {
     return queryCollection('article').select('meta').all().then(articles => {
         const tags = articles.flatMap(article => article.meta.tags);
         return Array.from(new Set(tags));
     });
 })
 
-const { data: articles } = await useAsyncData(`archive-${slug}`, async () => {
+const { data: articles } = await useAsyncData(`archive/${slug}:articles`, async () => {
     let queryResult = await queryCollection('article').order("date", "DESC").select('title', 'description', 'date', 'meta', 'path').all();
 
     queryResult = queryResult.filter(article => article.date.split('-')[0] == slug);

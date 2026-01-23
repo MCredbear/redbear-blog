@@ -24,7 +24,7 @@
 
 <script setup>
 
-const { data: categories } = await useAsyncData(`categories`, async () => {
+const { data: categories } = await useAsyncData(`categories:categories`, async () => {
   return queryCollection('article').select('meta').all().then(articles => {
     const categoriesCounts = articles.reduce((acc, article) => {
       const categories = article.meta.categories;

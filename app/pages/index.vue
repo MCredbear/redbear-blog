@@ -81,27 +81,27 @@ const sideNavigation = ref([
 
 // const articles = ref([]);
 
-const { data: categories } = await useAsyncData(`categories`, async () => {
+const { data: categories } = await useAsyncData(`index:categories`, async () => {
   return queryCollection('article').select('meta').all().then(articles => {
     const categories = articles.flatMap(article => article.meta.categories);
     return Array.from(new Set(categories));
   });
 })
 
-const { data: tags } = await useAsyncData(`tags`, async () => {
+const { data: tags } = await useAsyncData(`index:tags`, async () => {
   return queryCollection('article').select('meta').all().then(articles => {
     const tags = articles.flatMap(article => article.meta.tags);
     return Array.from(new Set(tags));
   });
 })
 
-const { data: archives } = await useAsyncData(`archives`, async () => {
+const { data: archives } = await useAsyncData(`index:archives`, async () => {
   return queryCollection('article').order("date", "DESC").select('date').all().then(articles => {
     return Array.from(new Set(articles.map(article => article.date.split('-')[0])));
   });
 })
 
-const { data: articles } = await useAsyncData(`index`, async () => {
+const { data: articles } = await useAsyncData(`index:index`, async () => {
   return queryCollection('article').order("date", "DESC").select('title', 'description', 'date', 'meta', 'path').all();
 })
 
