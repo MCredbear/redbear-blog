@@ -3,6 +3,8 @@ import path from 'path';
 import crypto from 'crypto';
 import chokidar from 'chokidar';
 
+const isCloudflare = !!process.env.CF_PAGES || !!process.env.CF_WORKERS;
+
 export default defineNuxtConfig({
   modules: ['@nuxthub/core', '@nuxt/ui', '@nuxt/eslint', '@nuxt/content', '@nuxt/fonts', '@nuxt/image',
     '@nuxt/icon', '@nuxt/scripts'],
@@ -16,7 +18,7 @@ export default defineNuxtConfig({
   future: { compatibilityVersion: 4 },
   compatibilityDate: '2025-03-01',
 
-  hub: { 
+  hub: isCloudflare ? { 
     db: {
       dialect: 'sqlite',
       driver: 'd1',
@@ -26,7 +28,7 @@ export default defineNuxtConfig({
       driver: 'cloudflare-kv-binding',
       namespaceId: process.env.KV_NAMESPACE_ID
     },
-   },
+  } : {},
 
   css: ['./main.css'],
   
