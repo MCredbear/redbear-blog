@@ -16,15 +16,21 @@ export default defineNuxtConfig({
   future: { compatibilityVersion: 4 },
   compatibilityDate: '2025-03-01',
 
-  // hub: { database: true },
+  hub: { 
+    db: {
+      dialect: 'sqlite',
+      driver: 'd1',
+      connection: { databaseId: process.env.DATABASE_ID }
+    },
+    cache: {
+      driver: 'cloudflare-kv-binding',
+      namespaceId: process.env.KV_NAMESPACE_ID
+    },
+   },
 
   css: ['./main.css'],
   
   content: {
-    database: {
-      type: 'sqlite',
-      filename: ':memory:'
-    },
     build: {
       transformers: [
         './transformers/override-path',
