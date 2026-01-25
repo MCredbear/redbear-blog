@@ -79,7 +79,13 @@ export default defineNuxtConfig({
           const newFilePath = path.join(outputDir, newFileName);
 
           if (!fs.existsSync(newFilePath)) {
-            fs.symlinkSync(filePath, newFilePath);
+            if (process.env.NODE_ENV == 'production') 
+              {
+                fs.copyFileSync(filePath, newFilePath);
+              }
+            else {
+              fs.symlinkSync(filePath, newFilePath);
+            }
           }
         }
 
