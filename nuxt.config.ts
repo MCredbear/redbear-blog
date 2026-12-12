@@ -30,7 +30,7 @@ export default defineNuxtConfig({
     },
   } : {},
 
-  css: ['./main.css'],
+  css: ['~~/main.css'],
   
   content: {
     build: {
