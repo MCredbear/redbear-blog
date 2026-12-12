@@ -2,6 +2,12 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import chokidar from 'chokidar';
+import { fileURLToPath } from 'node:url';
+
+// ESM-safe root dir: `__dirname` only exists when the config is loaded through
+// jiti's CJS shim; Cloudflare Pages loads nuxt.config.ts as native ESM and
+// throws "__dirname is not defined". import.meta.url works in both.
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 const isCloudflare = !!process.env.CF_PAGES || !!process.env.CF_WORKERS;
 
@@ -55,8 +61,8 @@ export default defineNuxtConfig({
   hooks: {
     build: {
       before(builder: any) {
-        const articlesDir = path.resolve(__dirname, 'content/articles/');
-        const outputDir = path.resolve(__dirname, 'public/local_references');
+        const articlesDir = path.resolve(rootDir, 'content/articles/');
+        const outputDir = path.resolve(rootDir, 'public/local_references');
 
         async function processFilesInDirectory(dir: string, outputDir: string) {
           const filesAndDirs = fs.readdirSync(dir);
