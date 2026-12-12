@@ -1,52 +1,55 @@
 <template>
-  <UPage class="min-h-screen">
-    <template #left>
-      <UPageAside class="lg:p-8 lg:m-0" :ui="{ container: 'flex flex-col gap-4' }">
-        <UCard class="bg-(--ui-bg)/75 backdrop-blur">
-          <template #header>
-            <UButton icon="i-lucide-layout-grid" color="neutral" variant="subtile" to="/categories">
-              分类
-            </UButton>
-          </template>
-          <UButton v-for="(category, index) in categories" :key="index" :label="category" :to="`/category/${category}`"
-            color="neutral" variant="link" />
-        </UCard>
-        <UCard class="bg-(--ui-bg)/75 backdrop-blur">
-          <template #header>
-            <UButton icon="i-lucide-tags" color="neutral" variant="subtile" to="/tags">
-              标签
-            </UButton>
-          </template>
-          <UButton v-for="(tag, index) in tags" :key="index" :label="tag" :to="`/tag/${tag}`" color="neutral"
-            variant="link" />
-        </UCard>
-        <UCard class="bg-(--ui-bg)/75 backdrop-blur">
-          <template #header>
-            <UButton icon="i-lucide-archive" color="neutral" variant="subtile" to="/archives">
-              归档
-            </UButton>
-          </template>
-          <UButton v-for="(archive, index) in archives" :key="index" :label="archive" :to="`/archive/${archive}`"
-            color="neutral" variant="link" />
-        </UCard>
-      </UPageAside>
-    </template>
-    <template #right>
-      <UPageAside class="lg:p-8 lg:m-0" :ui="{ container: 'flex flex-col gap-4' }">
-        <UCard class="bg-(--ui-bg)/75 backdrop-blur">
-          <UContentNavigation :navigation="sideNavigation" highlight highlight-color="primary" color="primary"
-            variant="pill" />
-        </UCard>
-      </UPageAside>
-    </template>
-    <UPageBody class="px-4">
-      <UBlogPosts orientation="vertical" class="gap-4 lg:gap-y-8">
-        <UBlogPost class="bg-(--ui-bg)/75 hover:bg-elevated backdrop-blur" v-for="article in articles" :key="article.id"
-          :date="article.date" :title="article.title" :description="article.description" :to="article.path"
-          :badge="article.meta.categories.join(' & ')" />
-      </UBlogPosts>
-    </UPageBody>
-  </UPage>
+  <div class="relative isolate min-h-screen">
+    <WordCloudBackground class="pointer-events-none absolute inset-0 z-0 select-none opacity-[0.15]" />
+    <UPage class="relative z-10 min-h-screen">
+      <template #left>
+        <UPageAside class="lg:p-8 lg:m-0" :ui="{ container: 'flex flex-col gap-4' }">
+          <UCard class="bg-(--ui-bg)/75 backdrop-blur">
+            <template #header>
+              <UButton icon="i-lucide-layout-grid" color="neutral" variant="subtile" to="/categories">
+                分类
+              </UButton>
+            </template>
+            <UButton v-for="(category, index) in categories" :key="index" :label="category" :to="`/category/${category}`"
+              color="neutral" variant="link" />
+          </UCard>
+          <UCard class="bg-(--ui-bg)/75 backdrop-blur">
+            <template #header>
+              <UButton icon="i-lucide-tags" color="neutral" variant="subtile" to="/tags">
+                标签
+              </UButton>
+            </template>
+            <UButton v-for="(tag, index) in tags" :key="index" :label="tag" :to="`/tag/${tag}`" color="neutral"
+              variant="link" />
+          </UCard>
+          <UCard class="bg-(--ui-bg)/75 backdrop-blur">
+            <template #header>
+              <UButton icon="i-lucide-archive" color="neutral" variant="subtile" to="/archives">
+                归档
+              </UButton>
+            </template>
+            <UButton v-for="(archive, index) in archives" :key="index" :label="archive" :to="`/archive/${archive}`"
+              color="neutral" variant="link" />
+          </UCard>
+        </UPageAside>
+      </template>
+      <template #right>
+        <UPageAside class="lg:p-8 lg:m-0" :ui="{ container: 'flex flex-col gap-4' }">
+          <UCard class="bg-(--ui-bg)/75 backdrop-blur">
+            <UContentNavigation :navigation="sideNavigation" highlight highlight-color="primary" color="primary"
+              variant="pill" />
+          </UCard>
+        </UPageAside>
+      </template>
+      <UPageBody class="px-4">
+        <UBlogPosts orientation="vertical" class="gap-4 lg:gap-y-8">
+          <UBlogPost class="bg-(--ui-bg)/75 hover:bg-elevated backdrop-blur" v-for="article in articles" :key="article.id"
+            :date="article.date" :title="article.title" :description="article.description" :to="article.path"
+            :badge="article.meta.categories.join(' & ')" />
+        </UBlogPosts>
+      </UPageBody>
+    </UPage>
+  </div>
 </template>
 
 <script setup>

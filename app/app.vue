@@ -27,8 +27,7 @@
     <NuxtLoadingIndicator />
     <UMain>
       <NuxtLayout>
-        <NuxtPage
-          style="background-image: url('/usagi.jpg'); background-attachment: fixed;  background-size: cover; background-position: center;" />
+        <NuxtPage />
       </NuxtLayout>
     </UMain>
     <UContentSearch v-model:search-term="searchTerm" :files="searchFiles" :navigation="searchNavigation"
