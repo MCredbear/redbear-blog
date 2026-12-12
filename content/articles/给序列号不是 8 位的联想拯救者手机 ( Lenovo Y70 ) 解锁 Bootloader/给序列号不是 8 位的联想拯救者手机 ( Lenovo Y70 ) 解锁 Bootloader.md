@@ -3,7 +3,7 @@ title: 给序列号不是 8 位的联想拯救者手机 ( Lenovo Y70 ) 解锁 Bo
 description: 那把序列号改成 8 位就好了
 date: 2025-01-10
 categories:
-  - Programing
+  - Programming
 tags:
   - Android
 ---

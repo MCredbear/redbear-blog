@@ -3,7 +3,7 @@ title: 用 Nuxt 全家桶搭建博客踩坑记录
 description: 包含了 Nuxt 框架的各种 Bug 和对应的解决办法
 date: 2025-03-26
 categories:
-  - Programing
+  - Programming
 tags:
   - Nuxt
   - Web
