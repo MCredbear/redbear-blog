@@ -1,5 +1,5 @@
 <template>
-  <UPage class="min-h-screen">
+  <UPage class="min-h-screen" :ui="{ root: 'lg:gap-0' }">
     <template #left>
       <div />
     </template>

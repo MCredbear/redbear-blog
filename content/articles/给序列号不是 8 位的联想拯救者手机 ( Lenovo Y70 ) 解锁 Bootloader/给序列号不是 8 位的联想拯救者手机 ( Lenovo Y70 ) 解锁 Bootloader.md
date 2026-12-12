@@ -22,13 +22,13 @@ _**岁月史书：** 笔者写这篇文章时已经是文章标注时间的将�
 
 首先我们打开联想官方的解锁网站 [https://m.zui.com/iunlock]。
 
-![](./屏幕截图_20261212_154805.png)
+![](./屏幕截图_20261212_154805.png){style="max-height:300px"}
 
 2025 年了，国际大厂联想的网页居然还没用上响应式布局，即使调整页面缩放，UI 仍旧纹丝不动。无奈之下，笔者打开浏览器控制台启用响应式设计模式模拟手机 UI。
 
 ### 嘘つき、、、
 
-![](./屏幕截图_20261212_155740.png)
+![](./屏幕截图_20261212_155740.png){style="max-height:600px"}
 
 这里的序列号只允许输入 8 位，而笔者手上这台机器的序列号是 `ZY22GX2Z3W` 有 10 位，按照说明只输入后 8 位 `22GX2Z3W` 后，会下载一个 `sn.img`。
 
@@ -40,27 +40,27 @@ _**岁月史书：** 笔者写这篇文章时已经是文章标注时间的将�
 
 连接进入 EDL 模式的手机需要加载一个 `.elf` 文件，这个文件在手机的固件包里。经过一翻上网冲浪，笔者找到了这个：
 
-```
+```sh
 ➜  HFirmware.com_L71091_CN_SECURE_USER_Q00041.0_S_ZUI_14.0.697_ST_221216_qpst ls
-abl.elf                       gpt_backup1.bin    metadata.img           rawprogram2.xml                           super_5.img      userdata_9.img
-aop_devcfg.mbn                gpt_backup2.bin    multi_image.mbn        rawprogram3.xml                           super_6.img      vbmeta.img
-aop.mbn                       gpt_backup3.bin    multi_image_qti.mbn    rawprogram4.xml                           super_7.img      vbmeta_system.img
-apdp.mbn                      gpt_backup4.bin    NON-HLOS.bin           rawprogram5.xml                           tools.fv         vendor_boot.img
-boot.img                      gpt_backup5.bin    patch0.xml             rawprogram_unsparse0_retain_userdata.xml  tz.mbn           vm-bootsys_1.img
-BTFM.bin                      gpt_main0.bin      patch1.xml             rawprogram_unsparse0.xml                  uefi.elf         vm-bootsys_2.img
-contents_retain_userdata.xml  gpt_main1.bin      patch2.xml             rawprogram_unsparse4.xml                  uefi_sec.mbn     vm-bootsys_3.img
-contents.xml                  gpt_main2.bin      patch3.xml             recovery.img                              userdata_10.img  vm-bootsys_4.img
-cpucp.elf                     gpt_main3.bin      patch4.xml             rtice.mbn                                 userdata_1.img   vm-bootsys_5.img
-devcfg.mbn                    gpt_main4.bin      patch5.xml             sec.dat                                   userdata_2.img   xbl_config.elf
-dspso.bin                     gpt_main5.bin      persist.img            shrm.elf                                  userdata_3.img   XblRamdump.elf
-dtbo.img                      hypvm.mbn          prog_firehose_ddr.elf  storsec.mbn                               userdata_4.img   xbl_s_devprg_ns.melf
-elabel.img                    imagefv.elf        provision_ufs.xml      super_1.img                               userdata_5.img   xbl_s.melf
-featenabler.mbn               keymint.mbn        qupv3fw.elf            super_2.img                               userdata_6.img   zeros_5sectors.bin
-flash_local.xml               km41.mbn           qweslicstore.bin       super_3.img                               userdata_7.img
-gpt_backup0.bin               logfs_ufs_8mb.bin  rawprogram1.xml        super_4.img                               userdata_8.img
+​ abl.elf                       gpt_backup1.bin    metadata.img           rawprogram2.xml                           super_5.img      userdata_9.img
+​ aop_devcfg.mbn                gpt_backup2.bin    multi_image.mbn        rawprogram3.xml                           super_6.img      vbmeta.img
+​ aop.mbn                       gpt_backup3.bin    multi_image_qti.mbn    rawprogram4.xml                           super_7.img      vbmeta_system.img
+​ apdp.mbn                      gpt_backup4.bin    NON-HLOS.bin           rawprogram5.xml                           tools.fv         vendor_boot.img
+​ boot.img                      gpt_backup5.bin    patch0.xml             rawprogram_unsparse0_retain_userdata.xml  tz.mbn           vm-bootsys_1.img
+​ BTFM.bin                      gpt_main0.bin      patch1.xml             rawprogram_unsparse0.xml                  uefi.elf         vm-bootsys_2.img
+​ contents_retain_userdata.xml  gpt_main1.bin      patch2.xml             rawprogram_unsparse4.xml                  uefi_sec.mbn     vm-bootsys_3.img
+​ contents.xml                  gpt_main2.bin      patch3.xml             recovery.img                              userdata_10.img  vm-bootsys_4.img
+​ cpucp.elf                     gpt_main3.bin      patch4.xml             rtice.mbn                                 userdata_1.img   vm-bootsys_5.img
+​ devcfg.mbn                    gpt_main4.bin      patch5.xml             sec.dat                                   userdata_2.img   xbl_config.elf
+​ dspso.bin                     gpt_main5.bin      persist.img            shrm.elf                                  userdata_3.img   XblRamdump.elf
+​ dtbo.img                      hypvm.mbn          prog_firehose_ddr.elf  storsec.mbn                               userdata_4.img   xbl_s_devprg_ns.melf
+​ elabel.img                    imagefv.elf        provision_ufs.xml      super_1.img                               userdata_5.img   xbl_s.melf
+​ featenabler.mbn               keymint.mbn        qupv3fw.elf            super_2.img                               userdata_6.img   zeros_5sectors.bin
+​ flash_local.xml               km41.mbn           qweslicstore.bin       super_3.img                               userdata_7.img
+​ gpt_backup0.bin               logfs_ufs_8mb.bin  rawprogram1.xml        super_4.img                               userdata_8.img
 ```
 
-*人生自古谁无死，不幸地， HFirmware.com 已经逝世，因此无法继续与恁互动。请搜索 L71091_CN_SECURE_USER。*
+*人生自古谁无死，不幸地， HFirmware.com 已经逝世，因此无法继续与恁互动。请搜索 __L71091_CN_SECURE_USER__。*
 
 翻阅 `https://github.com/bkerler/edl` 仓库后，笔者下意识地以为 `prog_firehose_ddr.elf` 就是要加载的这个文件，然而并不是。
 

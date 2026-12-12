@@ -28,3 +28,24 @@
 .prose :not(pre) > code::after {
   content: none;
 }
+
+
+/*
+ * 图片放大层。@nuxt/ui 的 ProseImg 会把正文 <img> 上的 attrs（包括 MDC 的
+ * {style="max-width:50%"}）一并 bind 到放大图的副本上，导致点开也放大不了。
+ * 这里只针对放大层（overlay > img）用 !important 顶掉内联尺寸限制。
+ */
+.fixed.inset-0.flex.items-center.justify-center.cursor-zoom-out > img {
+  width: auto !important;
+  height: 92vh !important;
+  max-width: min(95vw, 100%) !important;
+  max-height: 92vh !important;
+  object-fit: contain !important;
+}
+
+/* 
+ * Markdown 中的图片
+*/
+img.cursor-zoom-in {
+  width: auto !important;
+}

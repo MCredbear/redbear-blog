@@ -36,17 +36,17 @@ _大众点评的页面会热更新，所以 Hook 代码也得跟着更新，但�
 
 我用 **创建快捷方式 (com.x7890.shortcutcreator)** _（用 Anywhere- (com.absinthe.anywhere\_)_ 也行） 看了一下它的 Activity 列表，里面有一个 **新工具面板 (com.dianping.debug.activity.NewDebugActivity)** ，打开之和能看到许多好玩的调试选项，但最重要的是侧边吸附的调试菜单里有一个 **Layout** 按钮，点一下之后会有一个 **选择 View** 按钮。
 
-![](./Screenshot_20250315-185801_大众点评.png){style="width:60%"}
-![](./Screenshot_20250315-190011_大众点评.png){style="width:60%"}
+![](./Screenshot_20250315-185801_大众点评.png){style="height:400px"}
+![](./Screenshot_20250315-190011_大众点评.png){style="height:400px"}
 
 这样，就可以在大众点评的页面里直接选中查看我们想要的组件：
 
-![](./Screenshot_20250315-190350_大众点评.png){style="width:60%"}
-![](./Screenshot_20250315-190403_大众点评.png){style="width:60%"}
+![](./Screenshot_20250315-190350_大众点评.png){style="height:400px"}
+![](./Screenshot_20250315-190403_大众点评.png){style="height:400px"}
 
 点击 **视图层级** 还能查看整个页面的组件树：
 
-![](./Screenshot_20250315-190423_大众点评.png){style="width:60%"}
+![](./Screenshot_20250315-190423_大众点评.png){style="height:400px"}
 
 相信你看到上图中的 `com.dianping.imagemanager.DPImageView` 和组件树中的类名已经知道该怎么做了。
 
@@ -327,6 +327,6 @@ _`GroupModel`的作用差不多是 Column 或 Row，它有一个`subviews`属性
 
 如果某个`GroupModel`有`ImageModel`和`GroupModel`这两个子组件，且子组件中的`GroupModel`有 3 个`TextModel`，则说明第 2 个`TextModel`是我们要提取的用户评论。
 
-具体的 Hook 代码请查看[FuckLogan](https://github.com/MCredbear/FuckLogan)
+具体的 Hook 代码请查看 [FuckLogan](https://github.com/MCredbear/FuckLogan)
 
 _顺带一提，从反编译出的代码上看，Picasso 的 ListModel 每次往底部添加新元素都要重构一遍一整个 list，也不知道这种代码能正常运行是 Art 虚拟机优化太好了还是处理器性能太好了还是反编译出的代码不对:D_
