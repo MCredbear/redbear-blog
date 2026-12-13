@@ -38,7 +38,7 @@ _**岁月史书：** 笔者写这篇文章时已经是文章标注时间的将�
 
 ### [非法控制计算机信息系统](https://zh.wikipedia.org/wiki/%E9%9D%9E%E6%B3%95%E8%8E%B7%E5%8F%96%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E6%95%B0%E6%8D%AE%E3%80%81%E9%9D%9E%E6%B3%95%E6%8E%A7%E5%88%B6%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BF%A1%E6%81%AF%E7%B3%BB%E7%BB%9F%E7%BD%AA)
 
-经过一番搜索，笔者在 XDA 上找到一篇帖子 [https://xdaforums.com/t/lenovo-legion-y70-custom-roms-tested-and-working-gsis.4564839/page-10#post-89568757]，里面说通过 9008 EDL 模式修改 `fpinfo` 分区里的序列号，把 `ZY22GX2Z3W` 改成 `22GX2Z3W`。
+经过一番搜索，笔者在 XDA 上找到[一篇帖子](https://xdaforums.com/t/lenovo-legion-y70-custom-roms-tested-and-working-gsis.4564839/page-10#post-89568757)，里面说通过 9008 EDL 模式修改 `fpinfo` 分区里的序列号，把 `ZY22GX2Z3W` 改成 `22GX2Z3W`。
 
 鉴于此操作风险较高，笔者[深度求索](https://chat.deepseek.com/)了一下法律意见：
 
@@ -52,7 +52,7 @@ _**岁月史书：** 笔者写这篇文章时已经是文章标注时间的将�
 
 连接进入 EDL 模式的手机需要加载一个 `.elf` 文件，这个文件在手机的固件包里。经过一翻上网冲浪，笔者找到了这个：
 
-```sh
+```shell
 ➜  HFirmware.com_L71091_CN_SECURE_USER_Q00041.0_S_ZUI_14.0.697_ST_221216_qpst ls
 ​ abl.elf                       gpt_backup1.bin    metadata.img           rawprogram2.xml                           super_5.img      userdata_9.img
 ​ aop_devcfg.mbn                gpt_backup2.bin    multi_image.mbn        rawprogram3.xml                           super_6.img      vbmeta.img

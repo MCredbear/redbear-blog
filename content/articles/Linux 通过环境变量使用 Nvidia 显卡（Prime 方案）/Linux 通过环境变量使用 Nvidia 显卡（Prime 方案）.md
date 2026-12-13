@@ -25,7 +25,7 @@ tags:
 
 然后安装 `firmware-amd-graphics`。
 
-```
+```shell
 sudo apt install firmware-amd-graphics
 ```
 
@@ -35,7 +35,7 @@ sudo apt install firmware-amd-graphics
 
 直接使用 apt 源中的驱动即可，不需要去官网下载。
 
-```
+```shell
 sudo apt install nvidia-driver nvidia-vulkan-common nvidia-vulkan-icd nvidia-vaapi-driver nvidia-vdpau-driver
 ```
 
@@ -45,25 +45,25 @@ sudo apt install nvidia-driver nvidia-vulkan-common nvidia-vulkan-icd nvidia-vaa
 
 现在你已经可以通过在命令前加上
 
-```
+```shell
 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only
 ```
 
 来使用 Nvidia 显卡运行命令，例如：
 
-```
+```shell
 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only glxgears -info
 ```
 
 如果你使用的是 Bash，那么你可以在 ~/.bashrc 文件的最后加上一行：
 
-```
+```shell
 alias optirun='__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia __VK_LAYER_NV_optimus=NVIDIA_only'
 ```
 
 重新登录后就可以直接使用 optirun 代替冗长的环境变量。
 
-```
+```shell
 optirun glxgears -info
 ```
 
@@ -77,7 +77,7 @@ optirun glxgears -info
 
   删除 /usr/bin/gcc 和 /usr/bin/g++ 再重新创建需要的编译器软链接，例如：
 
-  ```
+  ```shell
   sudo ln -s /usr/bin/gcc-11 /usr/bin/gcc
   sudo ln -s /usr/bin/g++-11 /usr/bin/g++
   ```
@@ -90,7 +90,7 @@ optirun glxgears -info
 
   - 如果你使用的是官方内核：
 
-    ```
+    ```shell
     sudo apt install linux-image-amd64 linux-headers-amd64
     ```
 

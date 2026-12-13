@@ -314,7 +314,7 @@ public class TextModel extends PicassoModel implements PicassoSizeToFitInterface
 
 举个例子，假设我们要提取某个页面下的用户评论，而展示用户评论的组件的布局是这样的：
 
-```sh
+```shell
 GroupModel （横向）
 ├── ImageModel （用户头像）
 └── GroupModel （竖向）

@@ -29,13 +29,13 @@ tags:
 
 根据 [NuxtHub 官网的命令](https://hub.nuxt.com/docs/getting-started/installation)创建工程
 
-```sh
+```shell
 npx nuxthub init my-app
 ```
 
 默认情况下它会使用 pnpm 作为包管理，但是不知道为什么 NuxtHub 官网上接下来启动 development server 的命令用的是 npm，正确的命令应该是
 
-```sh
+```shell
 pnpm run dev
 ```
 
@@ -45,13 +45,13 @@ pnpm run dev
 
 先给 pnpm 全局安装 `node-gyp`，然后删除工程目录里的 `node_modules`，再重新运行
 
-```sh
+```shell
 pnpm install
 ```
 
 执行完之后应该还会叫你再执行一下
 
-```sh
+```shell
 pnpm approve-builds
 ```
 
@@ -111,7 +111,7 @@ const { data: post } = await useAsyncData(`blog-${slug}`, () => {
 
 这里假设你的 content 目录结构是这样的：
 
-```sh
+```shell
 content/
 └── blog/
        └── article1/
